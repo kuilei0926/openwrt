@@ -26,6 +26,11 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
+      - name: 启用内核 TUN 模块配置
+        run: |
+          sed -i 's/^# CONFIG_TUN is not set$/CONFIG_TUN=m/' target/linux/generic/config-6.18
+          grep -qx 'CONFIG_TUN=m' target/linux/generic/config-6.18
+
       - name: 配置 Airoha AN7581 和 TUN 模块
         run: |
           cat >> .config <<'EOF'
