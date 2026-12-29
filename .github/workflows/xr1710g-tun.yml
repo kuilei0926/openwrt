@@ -2,6 +2,9 @@ name: XR1710G TUN 模块编译
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - xr1710g-tun-module
 
 permissions:
   contents: read
