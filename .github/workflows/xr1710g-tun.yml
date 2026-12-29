@@ -17,7 +17,7 @@ jobs:
       - name: 检出与原固件匹配的源码
         uses: actions/checkout@v4
         with:
-          ref: 42c2108cf6
+          ref: 42c2108cf6f3d0ba9840df3f7e7b78764b2176ea
 
       - name: 安装编译依赖
         run: |
