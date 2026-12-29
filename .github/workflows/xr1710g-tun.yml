@@ -65,13 +65,13 @@ jobs:
       - name: 收集模块和兼容性信息
         run: |
           mkdir -p tun-artifacts
-          find bin/targets/airoha/an7581/packages -type f -name 'kmod-tun*.apk' -exec cp -v {} tun-artifacts/ \\;
-          find build_dir -type f -path '*/drivers/net/tun.ko' -exec cp -v {} tun-artifacts/ \\;
+          find bin/targets/airoha/an7581/packages -type f -name 'kmod-tun*.apk' -exec cp -v {} tun-artifacts/ \;
+          find build_dir -type f -path '*/drivers/net/tun.ko' -exec cp -v {} tun-artifacts/ \;
           cp .config tun-artifacts/openwrt.config
-          find build_dir -type f -path '*/linux-*/.config' -exec cp -v {} tun-artifacts/kernel.config \\; || true
-          find build_dir -type f -path '*/linux-*/include/config/kernel.release' -exec cp -v {} tun-artifacts/kernel.release \\; || true
+          find build_dir -type f -path '*/linux-*/.config' -exec cp -v {} tun-artifacts/kernel.config \; || true
+          find build_dir -type f -path '*/linux-*/include/config/kernel.release' -exec cp -v {} tun-artifacts/kernel.release \; || true
           echo '2b7577479dd2dda0d77c99828b133d5e' > tun-artifacts/device-kernel-abi
-          find tun-artifacts -maxdepth 1 -type f -printf '%f\\n'
+          find tun-artifacts -maxdepth 1 -type f -printf '%f\n'
           if ! find tun-artifacts -maxdepth 1 -type f -name 'tun.ko' | grep -q .; then
             echo "没有生成 tun.ko"
             exit 1
