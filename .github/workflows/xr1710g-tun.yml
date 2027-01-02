@@ -52,16 +52,16 @@ jobs:
           CONFIG_DEVEL=y
           CONFIG_TARGET_airoha=y
           CONFIG_TARGET_airoha_an7581=y
-          CONFIG_TARGET_airoha_an7581_DEVICE_gemtek_xr1710g_ubi=y
+          CONFIG_TARGET_airoha_an7581_DEVICE_gemtek_xr1710g-ubi=y
           EOF
           make defconfig
           echo "===== 目标设备 ====="
-          grep -E '^CONFIG_TARGET_(airoha|airoha_an7581)=|^CONFIG_TARGET_airoha_an7581_DEVICE_gemtek_xr1710g_ubi=' .config
+          grep -E '^CONFIG_TARGET_(airoha|airoha_an7581)=|^CONFIG_TARGET_airoha_an7581_DEVICE_gemtek_xr1710g-ubi=' .config
           echo "===== 关键软件包 ====="
           grep -E '^CONFIG_PACKAGE_(wpad-mbedtls|kmod-tun)=' .config || true
           echo "===== TUN 内核配置 ====="
           grep -n '^CONFIG_TUN=m$' target/linux/airoha/an7581/config-6.18
-          grep -qx 'CONFIG_TARGET_airoha_an7581_DEVICE_gemtek_xr1710g_ubi=y' .config
+          grep -qx 'CONFIG_TARGET_airoha_an7581_DEVICE_gemtek_xr1710g-ubi=y' .config
           grep -qx 'CONFIG_TUN=m' target/linux/airoha/an7581/config-6.18
           grep -q 'wpad-mbedtls kmod-tun' target/linux/airoha/image/an7581.mk
 
