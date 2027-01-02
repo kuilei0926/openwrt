@@ -40,7 +40,11 @@ jobs:
       - name: 更新并安装 feeds
         run: |
           ./scripts/feeds update -a
-          ./scripts/feeds install -a
+          # XR1710G 路由器固件不需要 video feed；其 Qt5 Kconfig 存在递归依赖，会导致 make defconfig 失败。
+          ./scripts/feeds install -a -p packages
+          ./scripts/feeds install -a -p luci
+          ./scripts/feeds install -a -p routing
+          ./scripts/feeds install -a -p telephony
 
       - name: 配置 XR1710G 完整固件
         run: |
