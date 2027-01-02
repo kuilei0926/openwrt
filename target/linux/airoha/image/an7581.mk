@@ -142,7 +142,7 @@ define Device/gemtek_xr1710g-ubi
 		    luci-mod-admin-full \
 		    luci-proto-ppp luci-theme-bootstrap luci-theme-glass \
 		    rpcd-mod-rrdns px5g-mbedtls uhttpd uhttpd-mod-ubus \
-		    wpad-basic-mbedtls
+		    wpad-mbedtls kmod-tun
   UBINIZE_OPTS := -E 5
   BLOCKSIZE := 128k
   PAGESIZE := 2048
